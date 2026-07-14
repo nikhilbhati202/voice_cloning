@@ -1,0 +1,30 @@
+# XTTS-v2 Voice Cloning — Python 3.12
+#
+# Setup:
+#   py -3.12 -m venv venv_xtts
+#   venv_xtts\Scripts\activate
+#   pip install -r requirements.txt
+#
+# After install, apply the coqui-tts / transformers compatibility patch:
+#   python patch_xtts.py
+#
+# Run:
+#   python voice_clone_xtts.py
+
+# ── PyTorch (CUDA 12.1) ───────────────────────────────────────────────────────
+# Install from the PyTorch index — NOT standard PyPI
+# pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu121
+torch==2.5.1+cu121
+torchaudio==2.5.1+cu121
+
+# ── Core TTS ──────────────────────────────────────────────────────────────────
+coqui-tts==0.27.5
+transformers==5.12.1
+
+# ── UI ────────────────────────────────────────────────────────────────────────
+gradio==6.19.0
+
+# ── Audio utilities ───────────────────────────────────────────────────────────
+imageio-ffmpeg==0.6.0   # bundled ffmpeg — no system install needed
+sounddevice==0.5.5
+scipy==1.18.0
